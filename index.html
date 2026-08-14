@@ -1,0 +1,115 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Songshaper &mdash; Privacy Policy</title>
+<style>
+  body{margin:0 auto;padding:48px 24px 96px;max-width:44rem;
+       font:16px/1.65 -apple-system,"Segoe UI",system-ui,sans-serif;color:#1B1B1A;background:#F4EFE7}
+  h1{font-size:30px;font-weight:600;margin:0 0 4px}
+  h2{font-size:17px;margin:36px 0 8px}
+  .date{color:#6b6b68;margin:0 0 32px}
+  table{border-collapse:collapse;width:100%;margin:12px 0 4px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #ddd6c9;vertical-align:top;font-size:15px}
+  th{font-weight:600;white-space:nowrap}
+  code{background:#e9e2d6;padding:1px 5px;border-radius:3px;font-size:14px}
+  .lede{font-size:18px}
+  @media (prefers-color-scheme:dark){
+    body{background:#141311;color:#E8E3DA}
+    th,td{border-bottom-color:#332f2a} code{background:#26231f}
+    .date{color:#8d8880}
+  }
+</style>
+
+<h1>Songshaper &mdash; Privacy Policy</h1>
+<p class="date">Last updated 14 August 2026</p>
+
+<p class="lede">Songshaper does not collect, transmit, sell or share any user data.
+It makes no network requests of any kind. Everything it holds stays in your own
+browser, on your own machine.</p>
+
+<h2>What Songshaper is</h2>
+<p>Songshaper is a Chrome extension that fills in and manages the input fields of
+Suno's music creation page, so that a prompt can be composed, checked and reused
+before it is submitted. That is its single purpose, and everything below exists
+only to serve it.</p>
+
+<h2>What it holds, and where</h2>
+<p>Songshaper stores the following using the browser's own
+<code>chrome.storage.local</code> API, which keeps data on your device:</p>
+
+<table>
+  <tr><th>Lyrics and song text</th>
+      <td>The words you paste into the panel, so they can be reused across takes
+          and restored after each one.</td></tr>
+  <tr><th>Track names and settings</th>
+      <td>Titles, tempo, target length, model choice, voice, accent and cast
+          selections.</td></tr>
+  <tr><th>Your styles and blends</th>
+      <td>Styles you save, keep or create, and the constants you apply to
+          everything.</td></tr>
+  <tr><th>Sung spellings</th>
+      <td>The respelling pairs you define, and the pairs applied to a take so
+          they can be reversed afterwards.</td></tr>
+  <tr><th>Run log and health data</th>
+      <td>A local record of which fields were patched and which attempts failed,
+          used to tell you what is going wrong. It is built from your own use and
+          is only ever shown back to you.</td></tr>
+  <tr><th>Panel state</th>
+      <td>Which sections you have open, panel position and size.</td></tr>
+</table>
+
+<p>None of it is transmitted anywhere. There is no account, no server, no
+analytics, no telemetry, no advertising, and no third party of any kind. The only
+<code>fetch</code> call in the extension reads a file inside the extension's own
+package to check its version number.</p>
+
+<h2>Permissions, and why each one exists</h2>
+<table>
+  <tr><th><code>storage</code></th>
+      <td>Keeps everything listed above in the browser's local storage.</td></tr>
+  <tr><th><code>scripting</code></th>
+      <td>Injects the panel into an open suno.com tab after an update, so a new
+          version takes effect without reloading the page and losing work in
+          progress.</td></tr>
+  <tr><th><code>tabs</code></th>
+      <td>Finds open suno.com tabs so the toolbar button and keyboard shortcut act
+          on the right one. Tab URLs are only ever matched against suno.com, and
+          are never recorded.</td></tr>
+  <tr><th><code>clipboardRead</code></th>
+      <td>One button reads a prompt block you have deliberately copied, and fills
+          the fields from it. The clipboard is never read otherwise, and its
+          contents are not stored beyond the fields you can see.</td></tr>
+  <tr><th><code>alarms</code></th>
+      <td>A periodic check used by the unpackaged developer build to notice a
+          newer version of its own files. It performs no network access.</td></tr>
+  <tr><th><code>https://suno.com/*</code><br><code>https://*.suno.com/*</code></th>
+      <td>The panel has to read and fill the create page's own fields and notice
+          when a take has been generated. This is the only site the extension can
+          touch.</td></tr>
+</table>
+
+<h2>Your control over the data</h2>
+<p>Everything is yours and stays reachable. <strong>Back up</strong> in the
+panel's "Controls, backup and repair" section writes the whole of it to a JSON
+file you keep; <strong>Restore</strong> reads one back. Removing the extension
+from <code>chrome://extensions</code> deletes all of it, permanently and
+immediately, along with the extension itself. Because nothing was ever sent
+anywhere, there is nothing held elsewhere to request, correct or erase.</p>
+
+<h2>Children</h2>
+<p>Songshaper is a tool for making music with an existing Suno account and is not
+directed at children.</p>
+
+<h2>Changes to this policy</h2>
+<p>If the way Songshaper handles data ever changes, this page will be updated
+before the change ships, and the date at the top will say when.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy, or about anything Songshaper does with what it
+holds, can be raised at
+<a href="https://github.com/ThiaJay/songshaper/issues">the project's issues
+page</a>.</p>
+
+</html>
+
